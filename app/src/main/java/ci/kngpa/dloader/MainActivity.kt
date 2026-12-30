@@ -50,7 +50,7 @@ class MainActivity : ComponentActivity() {
                 colorScheme = darkColorScheme(
                     primary = Color(0xFFFFB547), onPrimary = Color(0xFF2B1B00),
                     background = Color(0xFF101418), surface = Color(0xFF101418),
-                    surfaceVariant = Color(0xFF1C2229), onSurfaceVariant = Color(0xFFB4BEC9),
+                    surfaceVariant = Color(0xFF1C2229), surfaceContainerHighest = Color(0xFF1C2229), onSurfaceVariant = Color(0xFFB4BEC9),
                     error = Color(0xFFFF8A80)
                 )
             ) { Surface(Modifier.fillMaxSize()) { Home(shared) { shared = "" } } }
@@ -155,9 +155,10 @@ fun Home(shared: String, consumed: () -> Unit) {
                             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { quality = q },
                                 verticalAlignment = Alignment.CenterVertically) {
                                 RadioButton(quality == q, { quality = q })
-                                Text(q.label, Modifier.weight(1f))
-                                Text(q.detail, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Spacer(Modifier.width(8.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(q.label)
+                                    Text(q.detail, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
                             }
                         }
                         Button(modifier = Modifier.fillMaxWidth(), onClick = {

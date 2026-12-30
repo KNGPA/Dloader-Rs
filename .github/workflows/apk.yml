@@ -35,6 +35,7 @@ jobs:
           api-level: 34
           target: google_apis
           arch: x86_64
+          profile: pixel_6
           disk-size: 6000M
           script: bash essai.sh
       - name: Dépose le compte rendu dans la branche essai
