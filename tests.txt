@@ -1,0 +1,22 @@
+
+ci.kngpa.dloader.EngineTest:.....
+
+Time: 182.474
+
+OK (5 tests)
+
+
+480p -> 261 1444
+Télécharger -> 540 1770
+total 898000
+drwxrws--- 2 u0_a186 media_rw      4096 2026-12-30 02:09 .tmp
+-rw-rw---- 1 u0_a186 media_rw   5388007 2026-12-30 02:05 How to Share With Just Friends.mp4
+-rw-rw---- 1 u0_a186 media_rw 254459359 2026-12-30 02:08 master.mp4
+-rw-rw---- 1 u0_a186 media_rw  87536102 2026-12-30 02:06 x36xhzz (2).mp4
+-rw-rw---- 1 u0_a186 media_rw  91373822 2026-12-30 02:06 x36xhzz (3).mp4
+-rw-rw---- 1 u0_a186 media_rw  87547589 2026-12-30 02:06 x36xhzz (4).mp4
+-rw-rw---- 1 u0_a186 media_rw 118396209 2026-12-30 02:06 x36xhzz (5).mp4
+-rw-rw---- 1 u0_a186 media_rw 144991138 2026-12-30 02:07 x36xhzz (6).mp4
+-rw-rw---- 1 u0_a186 media_rw  66978180 2026-12-30 02:09 x36xhzz (7).mp4
+-rw-rw---- 1 u0_a186 media_rw  18678107 2026-12-30 02:07 x36xhzz.mp3
+-rw-rw---- 1 u0_a186 media_rw  44115634 2026-12-30 02:06 x36xhzz.mp4
