@@ -45,8 +45,10 @@ class EngineTest {
     }
 
     @Test fun d_directArrete() {
-        val f = get("https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", Quality.MAX, live = true, stopAfter = 9000)
-        assertTrue(f.extension == "mp4" && describe(f).contains("audio=yes"))
+        repeat(6) { n -> // plusieurs fois : l'arrêt dépend du moment exact
+            val f = get("https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", Quality.MAX, live = true, stopAfter = 7000L + n * 700)
+            assertTrue(f.extension == "mp4" && describe(f).contains("audio=yes"))
+        }
     }
 
     /** Sites réels : informatif, car ils bloquent souvent les serveurs de GitHub. */

@@ -2,6 +2,7 @@
 O=/tmp/essai; mkdir -p $O; P=ci.kngpa.dloader
 adb install -g app/build/outputs/apk/debug/*x86_64*.apk
 adb install -g app/build/outputs/apk/androidTest/debug/*.apk
+adb shell settings put global hide_error_dialogs 1
 adb logcat -c
 timeout 900 adb shell am instrument -w $P.test/androidx.test.runner.AndroidJUnitRunner | tee $O/tests.txt
 adb logcat -d -s ESSAI:V AndroidRuntime:E > $O/journal.txt
@@ -13,7 +14,7 @@ tap() { adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.
 import re,sys
 m=re.search(r'text=\"'+sys.argv[1]+r'\".*?bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]',open('/tmp/u.xml').read())
 print((int(m[1])+int(m[3]))//2,(int(m[2])+int(m[4]))//2) if m else print('')" "$1"); echo "$1 -> $B" >> $O/tests.txt; [ -n "$B" ] && adb shell input tap $B; }
-tap "480p"; adb shell input swipe 500 1800 500 500; sleep 2; adb exec-out screencap -p > $O/1b.png; tap "Télécharger"
+tap "480p"; adb exec-out screencap -p > $O/1b.png; tap "Télécharger"
 sleep 12; adb exec-out screencap -p > $O/2-en-cours.png
 sleep 90; adb exec-out screencap -p > $O/3-fini.png
 adb shell ls -la "/sdcard/Download/Dloader\ RS/" >> $O/tests.txt

@@ -152,11 +152,14 @@ object Engine {
             val cmd = try { File(d, "cmdline").readText() } catch (e: Exception) { "" }
             if (cmd.contains(job.dir.absolutePath)) pid to cmd else null
         }
-        val ff = pids().filter { it.second.substringBefore('\u0000').contains("ffmpeg") }
+        // Liste figée avant l'arrêt : ne jamais toucher au ffmpeg que remux() lance juste après.
+        val before = pids()
+        val ff = before.filter { it.second.substringBefore('\u0000').contains("ffmpeg") }
         ff.forEach { android.os.Process.sendSignal(it.first, 2) }
         if (ff.isNotEmpty()) Thread.sleep(1500)
         YoutubeDL.getInstance().destroyProcessById(job.id)
-        pids().forEach { android.os.Process.killProcess(it.first) }
+        val old = before.map { it.first }.toSet()
+        pids().filter { it.first in old }.forEach { android.os.Process.killProcess(it.first) }
     }
 
     fun explain(e: Throwable): String {
